@@ -181,7 +181,7 @@
     font-size: 14px;
   }
 
-  /* Botão WhatsApp */
+  /* Botão WhatsApp público */
   .whats-btn {
     text-decoration:none;
     display:flex;
@@ -394,7 +394,7 @@
 
     <p style="margin-top:10px;"><strong>2.</strong> Toque no botão abaixo para abrir o WhatsApp já com a mensagem pronta:</p>
 
-    <!-- Botão WhatsApp -->
+    <!-- Botão WhatsApp público -->
     <a 
       href="https://wa.me/5592991364824?text=QUERO%20ALERTA"
       class="whats-btn"
@@ -415,7 +415,7 @@
 
   <!-- BLOCO ADMINISTRADOR -->
   <div class="card">
-    <!-- LOGIN ou PAINEL -->
+    <!-- LOGIN -->
     <div id="loginBox">
       <div class="logo-bloco">
         <img src="logo/logo.jpeg" alt="Logo da Escola">
@@ -466,6 +466,11 @@
 
       <button style="margin-top:8px;" onclick="copiarMensagem()">
         <i class="fa-solid fa-copy"></i> Copiar mensagem para WhatsApp
+      </button>
+
+      <!-- NOVO BOTÃO: abre WhatsApp com a mensagem do painel -->
+      <button style="margin-top:8px; background:#25D366;" onclick="enviarWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Abrir no WhatsApp com a mensagem
       </button>
 
       <button class="btn-secondary" style="margin-top:8px;" onclick="logout()">
@@ -521,7 +526,7 @@ function copiarMensagem() {
   }
 
   if (!navigator.clipboard) {
-    // fallback tosco mas funcional
+    // fallback simples
     const temp = document.createElement("textarea");
     temp.value = texto;
     document.body.appendChild(temp);
@@ -539,6 +544,23 @@ function copiarMensagem() {
     .catch(() => {
       alert("Erro ao copiar. Tente novamente.");
     });
+}
+
+// NOVA FUNÇÃO: abre o WhatsApp com o texto do painel
+function enviarWhatsApp() {
+  const texto = document.getElementById("mensagem").value.trim();
+
+  if (!texto) {
+    alert("Escreva uma mensagem primeiro antes de enviar para o WhatsApp.");
+    return;
+  }
+
+  // Número da escola no formato DDI + DDD + número
+  const numero = "5592991364824";
+
+  const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
+
+  window.open(url, "_blank");
 }
 </script>
 
